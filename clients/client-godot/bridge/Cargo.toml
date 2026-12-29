@@ -1,0 +1,18 @@
+[workspace]
+
+[package]
+name = "frontier-bridge"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.94"
+license = "EUPL-1.2"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+gf-proto = { path = "../../../crates/gf-proto", version = "=0.2.0" }
+gf-types = { path = "../../../crates/gf-types", version = "=0.2.0" }
+godot = { version = "=0.5.6", default-features = false, features = ["api-4-7"] }
+serde_json = "1"

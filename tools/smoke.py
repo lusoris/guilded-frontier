@@ -1,4 +1,5 @@
 """Run a real terminal and bot session against a disposable loopback zone."""
+from contextlib import contextmanager
 import os
 from pathlib import Path
 import queue
@@ -92,7 +93,9 @@ def trade(addr):
         seller.close()
 
 
-def main():
+@contextmanager
+def zone():
+    """Start a fresh loopback zone and close it even when the client fails."""
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
@@ -109,6 +112,13 @@ def main():
                 time.sleep(0.05)
         else:
             raise TimeoutError("Zone never listened")
+        yield addr
+    finally:
+        stop(server)
+
+
+def main():
+    with zone() as addr:
         trade(addr)
         player = launch("client-tui", "--addr", addr, "--name", "Kestrel")
         try:
@@ -129,8 +139,6 @@ def main():
                 raise RuntimeError("Missing handshake, chat echo or snapshot")
         finally:
             stop(player)
-    finally:
-        stop(server)
 
 
 if __name__ == "__main__":

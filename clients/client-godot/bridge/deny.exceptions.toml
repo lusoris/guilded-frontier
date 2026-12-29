@@ -1,0 +1,11 @@
+# Only the pinned Rust bindings. See clients/client-godot/README.md.
+exceptions = [
+    { crate = "gdextension-api@0.5.2", allow = ["MPL-2.0"] },
+    { crate = "godot@0.5.6", allow = ["MPL-2.0"] },
+    { crate = "godot-bindings@0.5.6", allow = ["MPL-2.0"] },
+    { crate = "godot-cell@0.5.6", allow = ["MPL-2.0"] },
+    { crate = "godot-codegen@0.5.6", allow = ["MPL-2.0"] },
+    { crate = "godot-core@0.5.6", allow = ["MPL-2.0"] },
+    { crate = "godot-ffi@0.5.6", allow = ["MPL-2.0"] },
+    { crate = "godot-macros@0.5.6", allow = ["MPL-2.0"] },
+]
