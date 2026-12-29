@@ -1,0 +1,20 @@
+[
+    (
+        id: VerdantWardens,
+        name: "The Verdant Wardens",
+        summary: "Custodians of living groves and ancient ecosystems who balance frontier harvesting against ley-collapse.",
+        bound_laws: ["law_vein_exhaustion", "law_no_bulk_teleport", "law_ley_fatigue"],
+    ),
+    (
+        id: LeyConclave,
+        name: "The Ley Conclave",
+        summary: "Arcane cartographers and spellweavers charting volatile ley-surges and Starwright Kiln vaults.",
+        bound_laws: ["law_vein_exhaustion", "law_no_bulk_teleport", "law_artifice_decay", "law_ley_fatigue"],
+    ),
+    (
+        id: RunicForgemasters,
+        name: "The Runic Forgemasters",
+        summary: "Pioneer smiths, guild charter-builders, and runic artificers raising boomtowns along rich frontier veins.",
+        bound_laws: ["law_vein_exhaustion", "law_no_bulk_teleport", "law_artifice_decay"],
+    ),
+]

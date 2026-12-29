@@ -1,0 +1,11 @@
+/target
+Cargo.lock.bak
+**/*.rs.bk
+*.cwasm
+.env
+.env.local
+infra/secrets/*
+!infra/secrets/.gitkeep
+clients/client-godot/.godot/
+.DS_Store
+Thumbs.db

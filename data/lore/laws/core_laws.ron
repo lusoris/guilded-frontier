@@ -1,0 +1,47 @@
+[
+    (
+        id: "law_vein_exhaustion",
+        title: "Law of Aether Vein Exhaustion",
+        capability_spec: "Unstable Aether, Crystal, and Ley-Timber veins yield potent reagents for runic craft and spellweaving.",
+        limitations: [
+            "Every vein holds finite resonance yield and permanently depletes when stripped.",
+            "Aggressive extraction raises local ley-instability, mutating wildlife and spawning hazards.",
+        ],
+        costs: [
+            "Forces settlements and guilds to prospect and migrate as frontier veins run dry.",
+        ],
+    ),
+    (
+        id: "law_no_bulk_teleport",
+        title: "Law of Resonance Transit (No Bulk Teleportation)",
+        capability_spec: "Personal Anchor Waystones may tether a living traveler's spirit back to safe Charter Hubs.",
+        limitations: [
+            "Unrefined ore, raw Aether crystals, and bulk crafted cargo shatter if forced through spatial rifts.",
+        ],
+        costs: [
+            "All commercial freight must move physically via caravans, pack-beasts, or escort convoys.",
+        ],
+    ),
+    (
+        id: "law_artifice_decay",
+        title: "Law of Runic Entropy",
+        capability_spec: "Runic weapons, armor, and frontier fortifications amplify mortal capability beyond natural limits.",
+        limitations: [
+            "Active runes continuously bleed resonance under combat stress and frontier weather.",
+        ],
+        costs: [
+            "Requires ongoing crafter maintenance, reagents, and reforging—preventing infinite item hoarding.",
+        ],
+    ),
+    (
+        id: "law_ley_fatigue",
+        title: "Law of Ley-Fatigue (Third-Place Downtime)",
+        capability_spec: "Mortal pioneers can endure volatile Aether seams and deep Kiln delves for extended expeditions.",
+        limitations: [
+            "Prolonged ley exposure accumulates spiritual attrition that field potions cannot fully clear.",
+        ],
+        costs: [
+            "Pioneers must return to safe Third Places—inns, hearths, music, and shared meals—to restore peak vitality.",
+        ],
+    ),
+]

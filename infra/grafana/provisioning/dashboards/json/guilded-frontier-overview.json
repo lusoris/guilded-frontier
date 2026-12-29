@@ -1,0 +1,73 @@
+{
+  "uid": "gf-overview-v1",
+  "title": "Guilded Frontier \u2014 Tick & Economy Overview",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Server Tick p99 Duration (ms) \u2014 Target < 16ms (30Hz) / < 25ms (20Hz)",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "gf-clickhouse"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT toStartOfInterval(ts, INTERVAL 5 SECOND) AS time, quantile(0.99)(tick_duration_us) / 1000.0 AS p99_ms, quantile(0.50)(tick_duration_us) / 1000.0 AS p50_ms FROM gf_telemetry.sim_tick_metrics WHERE $__timeFilter(ts) GROUP BY time ORDER BY time",
+          "format": 0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Simulated Entities & Avg Client Bandwidth (KB/s)",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "gf-clickhouse"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT toStartOfInterval(ts, INTERVAL 5 SECOND) AS time, max(entity_count) AS entities, avg(avg_client_bytes_per_sec) / 1024.0 AS client_kb_s FROM gf_telemetry.sim_tick_metrics WHERE $__timeFilter(ts) GROUP BY time ORDER BY time",
+          "format": 0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "barchart",
+      "title": "Daily Economy Flow (Faucets vs. Sinks)",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "grafana-clickhouse-datasource",
+        "uid": "gf-clickhouse"
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT day, event_type, sum(total_coin_delta) AS net_coins FROM gf_telemetry.mv_daily_economy_flow GROUP BY day, event_type ORDER BY day",
+          "format": 1
+        }
+      ]
+    }
+  ]
+}

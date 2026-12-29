@@ -1,0 +1,26 @@
+[
+    (
+        id: Valen,
+        name: "Valen",
+        origin: "Charter pioneers, traders, and guild artisans from the Old Concord across the Glass Straits.",
+        visual_traits: ["Diverse heraldry tattoos", "Frontier cloaks & lantern belts", "Modular hair & braids"],
+    ),
+    (
+        id: Sylkin,
+        name: "Sylkin",
+        origin: "Grove-touched lineage attuned to the Green Pulse and living woodland trails.",
+        visual_traits: ["Subtle luminous skin filigree", "Leaf-crest or small antler accents", "Emerald & amber eye palettes"],
+    ),
+    (
+        id: Stoneborn,
+        name: "Stoneborn",
+        origin: "Earth-resonant craftspeople drawn to Starwright stonework and deep frontier ore seams.",
+        visual_traits: ["Geometric runic skin markings", "Metallic mineral eye sheen", "Heavy braided hair & beards"],
+    ),
+    (
+        id: Glimmerborn,
+        name: "Glimmerborn",
+        origin: "Pioneers born or transformed beneath the aurora of The Deep Thrum.",
+        visual_traits: ["Floating crystal motes", "Iridescent brow & shoulder shards", "Starlight hair highlights"],
+    ),
+]

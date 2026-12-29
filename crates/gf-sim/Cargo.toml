@@ -1,0 +1,17 @@
+[package]
+name = "gf-sim"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+gf-types.workspace = true
+gf-data.workspace = true
+serde.workspace = true
+thiserror.workspace = true

@@ -1,0 +1,60 @@
+[
+    (
+        id: RegionId(1),
+        name: "Sunspire Frontier Valley",
+        security_tier: ContestedFrontier,
+        settlements: [
+            (
+                id: SettlementId(1),
+                name: "Charter Landing",
+                pos: (x_mm: 0, y_mm: 0, z_mm: 0),
+                radius_mm: 40000,
+                security_tier: SafeCore,
+                has_third_place_hearth: true,
+                has_live_auction_stage: true,
+            ),
+            (
+                id: SettlementId(2),
+                name: "Sunspire Dig Camp",
+                pos: (x_mm: 120000, y_mm: 0, z_mm: 80000),
+                radius_mm: 15000,
+                security_tier: ContestedFrontier,
+                has_third_place_hearth: false,
+                has_live_auction_stage: false,
+            ),
+        ],
+        veins: [
+            (
+                id: "sunspire_aether_01",
+                kind: AetherCrystal,
+                pos: (x_mm: 120000, y_mm: 0, z_mm: 80000),
+                initial_yield: 50,
+                harvest_yield_per_action: 2,
+                instability_per_harvest: 4,
+                output_item_id: "raw_aether_crystal",
+            ),
+            (
+                id: "ironridge_ore_01",
+                kind: RunicOre,
+                pos: (x_mm: 240000, y_mm: 0, z_mm: 150000),
+                initial_yield: 80,
+                harvest_yield_per_action: 4,
+                instability_per_harvest: 2,
+                output_item_id: "raw_runic_ore",
+            ),
+        ],
+        caravan_routes: [
+            (
+                id: "route_charter_to_sunspire",
+                origin_settlement: SettlementId(1),
+                destination_settlement: SettlementId(2),
+                waypoints: [
+                    (x_mm: 0, y_mm: 0, z_mm: 0),
+                    (x_mm: 60000, y_mm: 0, z_mm: 40000),
+                    (x_mm: 120000, y_mm: 0, z_mm: 80000),
+                ],
+                escort_recommended_players: 2,
+            ),
+        ],
+    ),
+]

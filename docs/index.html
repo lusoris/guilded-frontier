@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guilded Frontier — The Sunspire gold rush</title>
+<meta name="description" content="Explore a fantasy gold rush RPG built in Rust. Run a local multiplayer zone, meet the guilds and follow the native 3D client.">
+<meta property="og:image" content="https://lusoris.github.io/guilded-frontier/art/valley.jpg">
+<link rel="stylesheet" href="frontier.css">
+</head>
+<body>
+<header><a class="brand" href="#home"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 1 36 24 24 47 12 24Z M1 24H47 M24 8V40"/><path d="M24 13 30 24 24 35 18 24Z" fill="#70d7cf"/></svg>Guilded Frontier</a>
+<nav aria-label="Main"><a href="#valley">The valley</a><a href="#play">Play locally</a><a href="https://github.com/lusoris/guilded-frontier">GitHub ↗</a></nav></header>
+<main id="home">
+<section class="hero">
+<img src="art/valley.jpg" alt="Sunlit stone port below a towering blue crystal" fetchpriority="high">
+<div class="intro"><small>Sunspire Frontier Valley</small>
+<h1>Guilded<br>Frontier</h1>
+<p>Crystal veins run dry. Markets move. Who will make the last bid before the gavel falls?</p>
+<a class="button" href="#play">Start a local game <span>↓</span></a>
+</div><aside>Concept art · Charter Landing</aside>
+</section>
+<section id="valley" class="feature"><div><small>01 &nbsp; / &nbsp; The rush</small><h2>Follow the veins</h2>
+<p>Leave the safety of Charter Landing for Sunspire Dig Camp. Each strike takes a little more aether out of the ground. Carry your haul home or put a claim on the vein.</p>
+</div><img src="art/vein.jpg" loading="lazy" alt="Concept art of a party defending a glowing aether vein"></section>
+<section class="feature reverse"><div><small>02 &nbsp; / &nbsp; The market</small><h2>Take the stage</h2>
+<p>In the plaza, a player holds the gavel. Set a reserve, watch the bids and decide when to close the sale. The server holds each item in escrow until settlement.</p></div>
+<img src="art/plaza.jpg" loading="lazy" alt="Concept art of the auction plaza in Charter Landing"></section>
+<section id="play"><small>Local playtest &nbsp; / &nbsp; Rust</small><h2>Meet at Charter Landing</h2>
+<p>The terminal build is playable today. The native 3D client is in development. These illustrations are concept art.</p>
+<p>Install <a href="https://rustup.rs/">Rust</a>, then <a href="https://github.com/lusoris/guilded-frontier/archive/refs/heads/main.zip">download the source ZIP</a> and unpack it. In the project folder, start the world.</p>
+<pre><code>cargo run --locked -p gf-server</code></pre>
+<p>Open a second terminal in that folder and join.</p>
+<pre><code>cargo run --locked -p client-tui -- --name Kestrel</code></pre>
+<p>Type <code>help</code> for actions. The world runs on your computer and resets when the server stops.</p>
+<a class="button" href="https://github.com/lusoris/guilded-frontier/blob/main/docs/ROADMAP.md">Read the roadmap <span>↗</span></a></section>
+</main><footer>Guilded Frontier &nbsp; · &nbsp; <a href="https://github.com/lusoris/guilded-frontier/blob/main/LICENSE">EUPL-1.2 code</a> &nbsp; · &nbsp; <a href="https://github.com/lusoris/guilded-frontier/tree/main/docs/art">Art credits</a></footer>
+</body></html>
