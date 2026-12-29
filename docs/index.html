@@ -2,30 +2,48 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guilded Frontier — A living fantasy MMORPG</title>
-<meta name="description" content="A cross-platform 3D MMORPG in development. Explore solo, build a home, trade across regions or lead a faction in a shared fantasy world.">
-<meta property="og:image" content="https://lusoris.github.io/guilded-frontier/art/valley.jpg">
+<meta name="description" content="Explore the Sunreach, a high-fantasy gold rush shaped by players. Discover seven paths through this 3D MMORPG in development and try the local Rust prototype.">
+<meta property="og:image" content="https://lusoris.github.io/guilded-frontier/art/banner.jpg">
 <link rel="stylesheet" href="frontier.css">
 </head>
 <body>
-<header><a class="brand" href="#home"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 1 36 24 24 47 12 24Z M1 24H47 M24 8V40"/><path d="M24 13 30 24 24 35 18 24Z" fill="#70d7cf"/></svg>Guilded Frontier</a>
+<header><a class="brand" href="#home"><span class="seal"><img src="art/compass.png" alt=""></span>Guilded Frontier</a>
 <nav aria-label="Main"><a href="#valley">The world</a><a href="#play">Play locally</a><a href="https://github.com/lusoris/guilded-frontier">GitHub ↗</a></nav></header>
 <main id="home">
 <section class="hero">
 <img src="art/valley.jpg" alt="Sunlit stone port below a towering blue crystal" fetchpriority="high">
 <div class="intro"><small>High fantasy &nbsp; / &nbsp; MMORPG in development</small>
 <h1>Guilded<br>Frontier</h1>
-<p>Build a home. Guide a caravan. Lead a raid. The road you defend today might supply a rival town tomorrow.</p>
+<p>Stake your claim. Forge the economy. Shape a living high-fantasy frontier.</p>
 <a class="button" href="#play">Start a local game <span>↓</span></a>
 </div><aside>Concept art · Charter Landing</aside>
 </section>
-<section id="valley" class="feature"><div><small>01 &nbsp; / &nbsp; The living world</small><h2>Every road has two ends</h2>
-<p>A forest community needs tools. The smith needs ore. The mine is running dry. Across the frontier, players decide what to build, where to trade and which roads are worth defending.</p>
-<p>Build a riverside home, run a workshop or keep travelers fed at an inn. A life in town has its own path to mastery.</p>
-</div><img src="art/plaza.jpg" loading="lazy" alt="Concept art of a crowded auction plaza in Charter Landing"></section>
-<section class="feature reverse"><div><small>02 &nbsp; / &nbsp; Beyond the walls</small><h2>Choose your company</h2>
-<p>Take a short expedition alone or with a friend. Read the ruins for clues. For a different challenge, gather a raid or fight for a mountain pass in a three-faction campaign.</p>
-<p>These are distinct paths through the world. You can stay a crafter, master a shield or change the course of a battle from the back line.</p></div>
-<img src="art/vein.jpg" loading="lazy" alt="Concept art of a party defending a glowing aether vein"></section>
+<section id="valley" class="feature"><div><small>01 &nbsp; / &nbsp; The Sunreach</small><h2>Five years after the Deep Thrum</h2>
+<p>The ground shook. Blue crystals burst through the valley floor. Ancient Starwright vaults opened for the first time in living memory.</p>
+<p>The guilds of the Old Concord signed the Frontier Charter. Now your ferry is pulling into Charter Landing, where the three factions trade under a truce.</p>
+<a href="art/map.jpg">Unfold the frontier map ↗</a></div>
+<img src="art/plaza.jpg" loading="lazy" alt="Concept art of an auctioneer taking bids in Charter Landing"></section>
+<section class="feature reverse"><div><small>02 &nbsp; / &nbsp; The gold rush</small><h2>The last cart out</h2>
+<p>Every pick stroke takes a little more pressure out of a vein. As the seam gives way, something stirs beneath the dig camp.</p>
+<p>A waystone can carry you home. Take raw Aether through it and the crystal shatters. Who will guard the last wagon down Sunspire Road?</p></div>
+<img src="art/vein.jpg" loading="lazy" alt="A party defending a glowing Aether vein"></section>
+<section class="paths" id="paths"><small>03 &nbsp; / &nbsp; Game design</small><h2>Seven ways to play</h2>
+<p>Follow one shipment through the world we’re building.</p>
+<details open><summary>Gather and craft</summary><p>Work the seam, then turn the crystal into a shield. Stamp it with your maker’s mark so its next owner knows who to seek out for repairs.</p></details>
+<details><summary>Trade and auction</summary><p>Compare prices at camp and in town. Take bids on a masterwork at the plaza or buy the deed to a new claim.</p></details>
+<details><summary>Delve into the Kilns</summary><p>Bring the shield into the Sunken Kiln alone or with up to three companions. Read the Sentinel’s attacks as the chambers shift.</p></details>
+<details><summary>Rally a warband</summary><p>When an exhausted seam wakes a Kiln Sovereign, gather ten to twenty pioneers to bring it down.</p></details>
+<details><summary>Contest a claim</summary><p>Organize five guildmates for a scheduled five-on-five contest. Choose where to fight and when to risk a shipment.</p></details>
+<details><summary>Host a gathering</summary><p>Set a table at the Hearthstone Inn. A hot meal and a song help returning escorts shake off Ley-Fatigue.</p></details>
+<details><summary>Explore alone</summary><p>Follow old Starwright markings beyond the road. Trace the link between the abandoned vaults and the tremor that opened them.</p></details>
+</section>
+<section class="feature"><div><small>04 &nbsp; / &nbsp; The Sunken Kiln</small><h2>Below the dig camp</h2>
+<p>The deeper the valley’s instability runs, the less you can trust yesterday’s map. Watch the floor, read the Sentinel’s windup and leave yourself a way out.</p>
+<a href="art/lineages.jpg">Meet the four ancestries ↗</a></div>
+<img src="art/kiln.jpg" loading="lazy" alt="Concept art of the Starwright Kiln"></section>
+<section class="feature reverse"><div><small>05 &nbsp; / &nbsp; The Hearthstone Inn</small><h2>Save a seat</h2>
+<p>Back at the hearth, a caravan guard might meet the smith whose mark is on her shield. Tomorrow they might take the road together.</p></div>
+<img src="art/inn.jpg" loading="lazy" alt="Concept art of a gathering at the Hearthstone Inn"></section>
 <section id="play"><small>Local playtest &nbsp; / &nbsp; Rust</small><h2>Meet at Charter Landing</h2>
 <p>Sunspire Frontier Valley is our first local test zone. Join from a terminal today. The native 3D client and wider world are in development. These illustrations are concept art.</p>
 <p>Install <a href="https://rustup.rs/">Rust</a>, then <a href="https://github.com/lusoris/guilded-frontier/archive/refs/heads/main.zip">download the source ZIP</a> and unpack it. In the project folder, start the world.</p>

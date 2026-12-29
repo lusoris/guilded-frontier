@@ -1,20 +1,22 @@
 # Guilded Frontier
 
-A cross-platform 3D MMORPG in development where builders, traders, explorers and rival factions shape a shared fantasy world.
+An open-source 3D MMORPG in development where miners, merchants and adventurers share the fortunes of a high-fantasy gold rush.
 
-[**Explore the world**](https://lusoris.github.io/guilded-frontier/) · [Play locally](#play-locally) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+[![Build status](https://img.shields.io/github/actions/workflow/status/lusoris/guilded-frontier/ci.yml?label=Build&labelColor=1B1F26&color=1FC6D8)](https://github.com/lusoris/guilded-frontier/actions)
+[![Rust workspace](https://img.shields.io/badge/Server-Rust-C89B53?labelColor=1B1F26)](Cargo.toml)
+[![Code license EUPL-1.2](https://img.shields.io/badge/Code-EUPL--1.2-E8B44C?labelColor=1B1F26)](LICENSE)
 
-![Concept art of Charter Landing overlooking the crystal spire](docs/art/valley.jpg)
+![Guilded Frontier concept art showing the First Waystone Spire above Charter Landing](docs/art/banner.jpg)
 
-*Concept art. The playable build currently uses a terminal. The native 3D client is in development.*
+[**Explore the Sunreach**](https://lusoris.github.io/guilded-frontier/) · [Play locally](#play-locally) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
-## Choose your path
+## What happens when the mine runs dry?
 
-Build a home in a forest settlement. Scout a mountain pass for a caravan. Delve alone into a lost citadel, or join a raid that takes a coordinated team to clear.
+A scout finds fresh Aether across the ridge. A broker bids for the mining deed. A guild hires an escort because a waystone can carry a traveler home, but it shatters raw crystal. By nightfall the inn is full of people with a stake in tomorrow’s caravan.
 
-The design connects these paths through local economies. Waystones can carry a traveler home, but a wagonload of ore still needs a road. When a mine runs dry, the smith, the escort and the guild guarding the pass all feel it.
+That’s the world we’re building. [Meet the seven playstyles](docs/ROADMAP.md#seven-ways-to-play) and see how a crafter’s mark connects a forge in Charter Landing to a fight in the Sunken Kiln.
 
-[See the regions and progression plan](docs/ROADMAP.md) · [Bevy](https://bevy.org/) · [wgpu](https://wgpu.rs/)
+**Playable today** · A local Rust simulation with a terminal client and bots. The native 3D client is in development. All illustrations are concept art.
 
 ## Play locally
 

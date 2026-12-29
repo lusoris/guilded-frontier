@@ -1,15 +1,21 @@
-:root{color-scheme:dark;--gold:#efd393;--ink:#091a20;--ivory:#fff6dd}
+:root{color-scheme:dark;--gold:#e8b44c;--ink:#1b1f26;--ivory:#f6f1e3;--brass:#c89b53}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--ivory);font:1.06rem/1.65 system-ui,sans-serif}
 header,nav,.brand,.button{display:flex;align-items:center}
 header{justify-content:space-between;padding:1rem 6%;border-bottom:1px solid #e8c67a59}
 .brand{font:small-caps bold 1.5rem Georgia,serif;gap:.6rem;letter-spacing:.04em}
-svg{width:42px;stroke:var(--gold);stroke-width:1.4;fill:none}
+.seal{width:48px;height:48px;overflow:hidden;position:relative}
+.seal img{position:absolute;height:76px;left:50%;transform:translateX(-50%);top:-3px}
+.paths{width:min(86%,1220px);margin:4rem auto}
+.paths details{border-top:1px solid #c89b5366;padding:.8rem 0}
+.paths summary{cursor:pointer;color:var(--gold);font:1.35rem Georgia,serif}
+.paths p{max-width:65ch}
+.paths details[open] summary{color:#1fc6d8}
 nav{gap:clamp(1rem,3vw,3rem);font-size:.92rem}
 a{color:var(--gold);text-underline-offset:.24em}
 header a,.button{text-decoration:none}
 a:hover{text-decoration:underline}
-:focus-visible{outline:3px solid #94eeec;outline-offset:5px}
+:focus-visible{outline:3px solid #1fc6d8;outline-offset:5px}
 .hero{isolation:isolate;position:relative;display:grid;align-items:center;min-height:clamp(570px,79svh,960px);padding:5% 8%;border-bottom:1px solid #ad8b52}
 .hero img,.hero:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero:before{content:"";z-index:-1;background:linear-gradient(90deg,rgba(4,17,22,.95),rgba(4,17,22,.69) 30%,transparent 68%),linear-gradient(0deg,#041116aa,transparent 35%)}
@@ -21,7 +27,7 @@ h1{font-size:clamp(4.5rem,9vw,9rem);line-height:.91;margin:.2em 0;letter-spacing
 .button{background:var(--gold);color:var(--ink);width:fit-content;padding:.82em 1.25em;gap:2rem;font-weight:700;margin:1.7rem 0 1rem;box-shadow:inset 0 0 0 3px var(--gold),inset 0 0 0 4px #554226}
 aside{position:absolute;bottom:1.2rem;right:4%;color:white;font-size:.65rem}
 .feature{width:min(86%,1220px);margin:7% auto;display:grid;grid-template-columns:1fr 1.3fr;gap:7%;align-items:center}
-.feature img{width:100%;aspect-ratio:16/10;object-fit:cover;outline:1px solid #cfaf74;outline-offset:5px}
+.feature img{width:100%;aspect-ratio:16/9;object-fit:cover;outline:1px solid var(--brass);outline-offset:5px}
 .reverse{grid-template-columns:1.3fr 1fr}
 .reverse img{order:-1}
 h2{font-size:clamp(2.4rem,4vw,4.2rem);line-height:1.04;margin:.4em 0}
