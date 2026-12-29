@@ -21,11 +21,11 @@ repository = "https://github.com/lusoris/guilded-frontier"
 authors = ["Guilded Frontier Contributors"]
 
 [workspace.dependencies]
-gf-types = { path = "crates/gf-types" }
-gf-data = { path = "crates/gf-data" }
-gf-proto = { path = "crates/gf-proto" }
-gf-sim = { path = "crates/gf-sim" }
-gf-telemetry = { path = "crates/gf-telemetry" }
+gf-types = { path = "crates/gf-types", version = "=0.2.0" }
+gf-data = { path = "crates/gf-data", version = "=0.2.0" }
+gf-proto = { path = "crates/gf-proto", version = "=0.2.0" }
+gf-sim = { path = "crates/gf-sim", version = "=0.2.0" }
+gf-telemetry = { path = "crates/gf-telemetry", version = "=0.2.0" }
 
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"

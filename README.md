@@ -1,14 +1,24 @@
 # Guilded Frontier
 
-Stake a claim in a fantasy gold rush where crystal veins run dry and players call the auctions.
+A cross-platform 3D MMORPG in development where builders, traders, explorers and rival factions shape a shared fantasy world.
 
-[**Explore Sunspire**](https://lusoris.github.io/guilded-frontier/) · [Play locally](#play-locally) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+[**Explore the world**](https://lusoris.github.io/guilded-frontier/) · [Play locally](#play-locally) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
 ![Concept art of Charter Landing overlooking the crystal spire](docs/art/valley.jpg)
 
 *Concept art. The playable build currently uses a terminal. The native 3D client is in development.*
 
+## Choose your path
+
+Build a home in a forest settlement. Scout a mountain pass for a caravan. Delve alone into a lost citadel, or join a raid that takes a coordinated team to clear.
+
+The design connects these paths through local economies. Waystones can carry a traveler home, but a wagonload of ore still needs a road. When a mine runs dry, the smith, the escort and the guild guarding the pass all feel it.
+
+[See the regions and progression plan](docs/ROADMAP.md) · [Bevy](https://bevy.org/) · [wgpu](https://wgpu.rs/)
+
 ## Play locally
+
+Sunspire Frontier Valley is the first test region. This build lets you join the Rust simulation from a terminal.
 
 Install [Rust with rustup](https://rustup.rs/). From the repository root, start a temporary world on your computer.
 
