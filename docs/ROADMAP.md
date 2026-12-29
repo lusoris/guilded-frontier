@@ -24,6 +24,15 @@ Arrive by ferry and meet Charter-Master Mira Thorne at the First Waystone Spire.
 
 Choose a [Valen, Sylkin, Stoneborn or Glimmerborn pioneer](art/lineages.jpg). The first three classes are Warden, Arcanist and Forgemaster. Ancestry, class and faction are separate choices.
 
+## From the pier to the first seal
+
+The [terminal trade](../README.md#sell-your-first-mining-deed) works from the pier. These are design targets for [the guided first session](https://github.com/lusoris/guilded-frontier/issues/5). The times are playtest checkpoints. Players can take longer or leave the route.
+
+- **Arrival to minute 8** · Mira Thorne sends you out with a caravan. Protect the wagon on the way to the dig camp. Finish the fight and escort together, then prospect a vein and put your mark on an item.
+- **Minutes 8–20** · The inn grants **Hearthfire Rested**. Save Ley-Fatigue for a depleting vein or a Kiln at Ley-Tier +1 or above. The prototype still applies fatigue on harvest.
+- **Minutes 20–45** · Pick one **First Charter Seal** at the board. A Delver enters the Kiln, a Prospector surveys a seam and a Wayfarer escorts cargo. Test whether a player can find the next step without voice chat or a timer.
+- **A shared market** · Hourly Auction Bells call players to the plaza. Bring quieter instances together at the hub and show the next bell when the stage is empty. Check the quiet-hour experience as well as a crowded sale.
+
 ## Delivery plan
 
 | Work | Evidence needed to call it playable |

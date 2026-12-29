@@ -48,9 +48,23 @@
 <p>Sunspire Frontier Valley is our first local test zone. Join from a terminal today. The native 3D client and wider world are in development. These illustrations are concept art.</p>
 <p>Install <a href="https://rustup.rs/">Rust</a>, then <a href="https://github.com/lusoris/guilded-frontier/archive/refs/heads/main.zip">download the source ZIP</a> and unpack it. In the project folder, start the world.</p>
 <pre><code>cargo run --locked -p gf-server</code></pre>
-<p>Open a second terminal in that folder and join.</p>
+<p>Open two more terminals in that folder. Play the seller in one and the bidder in the other.</p>
 <pre><code>cargo run --locked -p client-tui -- --name Kestrel</code></pre>
-<p>Type <code>help</code> for actions. The world runs on your computer and resets when the server stops.</p>
+<pre><code>cargo run --locked -p client-tui -- --name Rowan</code></pre>
+<h3>Sell your first mining deed</h3>
+<p>As Kestrel, stay at the pier. Copy the deed UUID from the first notice. The tonic you make next carries your name and a different UUID.</p>
+<pre><code>prospect pier
+harvest pier
+craft recipe_ley_tonic_t1
+rest</code></pre>
+<ol>
+<li><strong>Kestrel</strong> · Replace <code>DEED_UUID</code> in <code>auction DEED_UUID 100</code> with the deed identifier.</li>
+<li><strong>Rowan</strong> · Bid with <code>bid 1 120</code>. Use the announced lot number in place of <code>1</code> in both windows.</li>
+<li><strong>Kestrel</strong> · Once the bid shows 120, enter <code>gavel 1</code> three times. Look for <code>Settled</code> in both windows.</li>
+</ol>
+<p>Only one player can claim the pier deed. Restart the server to reset the world. Type <code>help</code> for other actions.</p>
+<h3>Meet the people building the Frontier</h3>
+<p>Bring a playtest story to <a href="https://github.com/lusoris/guilded-frontier/discussions">the tavern</a> or <a href="https://github.com/lusoris/guilded-frontier/blob/main/CONTRIBUTING.md">choose a first contribution</a>. Our concept art is temporary. We’re looking for human-made props, icons and sound.</p>
 <a class="button" href="https://github.com/lusoris/guilded-frontier/blob/main/docs/ROADMAP.md">Read the roadmap <span>↗</span></a></section>
 </main><footer>Guilded Frontier &nbsp; · &nbsp; <a href="https://github.com/lusoris/guilded-frontier/blob/main/LICENSE">EUPL-1.2 code</a> &nbsp; · &nbsp; <a href="https://github.com/lusoris/guilded-frontier/tree/main/docs/art">Art credits</a></footer>
 </body></html>

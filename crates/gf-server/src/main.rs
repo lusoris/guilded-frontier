@@ -357,9 +357,22 @@ fn run_simulation_loop(
                         });
                     }
                 }
-                SimEvent::ActorMoved { .. }
-                | SimEvent::AbilityResolved { .. }
-                | SimEvent::VeinHarvested { .. } => {}
+                SimEvent::VeinHarvested {
+                    actor,
+                    vein_id,
+                    extracted_qty,
+                    vein_status,
+                    ..
+                } => {
+                    if let Some(tx) = sessions.get(actor) {
+                        let _ = tx.send(ServerMessage::Notice {
+                            text: format!(
+                                "Harvested {extracted_qty} from {vein_id} ({vein_status:?})"
+                            ),
+                        });
+                    }
+                }
+                SimEvent::ActorMoved { .. } | SimEvent::AbilityResolved { .. } => {}
             }
         }
 
