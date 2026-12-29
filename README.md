@@ -1,14 +1,26 @@
 # Guilded Frontier
 
-Stake a claim in a fantasy gold rush where crystal veins run dry and players call the auctions.
+An open-source 3D MMORPG in development where miners, merchants and adventurers share the fortunes of a high-fantasy gold rush.
 
-[**Explore Sunspire**](https://lusoris.github.io/guilded-frontier/) · [Play locally](#play-locally) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+[![Build status](https://img.shields.io/github/actions/workflow/status/lusoris/guilded-frontier/ci.yml?label=Build&labelColor=1B1F26&color=1FC6D8)](https://github.com/lusoris/guilded-frontier/actions)
+[![Rust workspace](https://img.shields.io/badge/Server-Rust-C89B53?labelColor=1B1F26)](Cargo.toml)
+[![Code license EUPL-1.2](https://img.shields.io/badge/Code-EUPL--1.2-E8B44C?labelColor=1B1F26)](LICENSE)
 
-![Concept art of Charter Landing overlooking the crystal spire](docs/art/valley.jpg)
+![Guilded Frontier concept art showing the First Waystone Spire above Charter Landing](docs/art/banner.jpg)
 
-*Concept art. The playable build currently uses a terminal. The native 3D client is in development.*
+[**Explore the Sunreach**](https://lusoris.github.io/guilded-frontier/) · [Play locally](#play-locally) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+
+## What happens when the mine runs dry?
+
+A scout finds fresh Aether across the ridge. A broker bids for the mining deed. A guild hires an escort because a waystone can carry a traveler home, but it shatters raw crystal. By nightfall the inn is full of people with a stake in tomorrow’s caravan.
+
+That’s the world we’re building. [Meet the seven playstyles](docs/ROADMAP.md#seven-ways-to-play) and see how a crafter’s mark connects a forge in Charter Landing to a fight in the Sunken Kiln.
+
+**Playable today** · A local Rust simulation with a terminal client and bots. The native 3D client is in development. All illustrations are concept art.
 
 ## Play locally
+
+Sunspire Frontier Valley is the first test region. This build lets you join the Rust simulation from a terminal.
 
 Install [Rust with rustup](https://rustup.rs/). From the repository root, start a temporary world on your computer.
 
