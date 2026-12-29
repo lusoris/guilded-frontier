@@ -45,6 +45,15 @@ jobs:
           cargo build --locked --workspace
           python3 tools/smoke.py
 
+      - name: Run the Bevy pier journey against the zone
+        run: |
+          manifest=clients/client-bevy/Cargo.toml
+          cargo fmt --manifest-path "$manifest" -- --check
+          cargo test --locked --manifest-path "$manifest"
+          cargo clippy --locked --manifest-path "$manifest" --all-targets -- -D warnings
+          cargo build --locked --manifest-path "$manifest" --target-dir clients/client-bevy/target
+          python3 tools/bevy_smoke.py
+
   deny:
     name: Cargo Deny (Licenses & Advisories)
     runs-on: ubuntu-24.04
@@ -58,4 +67,9 @@ jobs:
         uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
         with:
           manifest-path: clients/client-godot/bridge/Cargo.toml
+          arguments: --all-features --config deny.toml
+      - name: Check the standalone Bevy client dependencies
+        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        with:
+          manifest-path: clients/client-bevy/Cargo.toml
           arguments: --all-features --config deny.toml
