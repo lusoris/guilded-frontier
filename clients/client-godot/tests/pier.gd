@@ -13,10 +13,17 @@ func _process(_delta):
         print("Timeout or transport error at step ", step)
         quit(2)
         return true
-    if peer.get_status() != StreamPeerTCP.STATUS_CONNECTED:
+    var status = peer.get_status()
+    if status == StreamPeerTCP.STATUS_CONNECTING:
         return false
+    if status != StreamPeerTCP.STATUS_CONNECTED:
+        print("Disconnected at step ", step)
+        quit(2)
+        return true
     if step == 0:
-        if peer.put_data(wire.handshake("Kestrel")) != OK:
+        var packet = wire.handshake("Kestrel")
+        if packet.is_empty() or peer.put_data(packet) != OK:
+            print("Could not send handshake")
             quit(3)
             return true
         step = 1

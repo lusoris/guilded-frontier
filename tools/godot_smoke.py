@@ -25,9 +25,10 @@ def probe(game, port):
         [os.environ.get("GODOT", "godot"), "--headless", "--path", game,
          "--script", "res://pier.gd"],
         env={**os.environ, "GF_TEST_PORT": str(port)},
-        check=True, timeout=25, text=True, stdout=subprocess.PIPE,
+        check=False, timeout=25, text=True, stdout=subprocess.PIPE,
     )
-    print(result.stdout)
+    print(result.stdout, flush=True)
+    result.check_returncode()
     if "signed by Kestrel#1001)" not in result.stdout:
         raise RuntimeError("The zone did not confirm the maker's mark")
 
