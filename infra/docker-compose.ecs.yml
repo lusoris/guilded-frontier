@@ -1,0 +1,28 @@
+name: guilded-frontier
+
+include:
+  - docker-compose.telemetry.yml
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: gf-postgres
+    environment:
+      POSTGRES_USER: gf
+      POSTGRES_PASSWORD: ${GF_POSTGRES_PASSWORD:?Set GF_POSTGRES_PASSWORD}
+      POSTGRES_DB: guilded_frontier
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:8-alpine
+    container_name: gf-redis
+    ports:
+      - "127.0.0.1:6379:6379"
+    restart: unless-stopped
+
+volumes:
+  pg_data:

@@ -4,21 +4,29 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 default:
     @just --list
 
-# Boot homelab/local observability + SpacetimeDB stack
+# Start only the SpacetimeDB comparison and shared telemetry
 up:
+    python3 tools/check_stacks.py --before-start docker-compose.yml
     docker compose -f infra/docker-compose.yml up -d
 
-# Boot stack with PostgreSQL + Redis enabled for Spike A comparison
+# Start only the ECS dependencies and shared telemetry
 up-ecs:
-    docker compose -f infra/docker-compose.yml --profile ecs up -d
+    python3 tools/check_stacks.py --before-start docker-compose.ecs.yml
+    docker compose -f infra/docker-compose.ecs.yml up -d
 
-# Stop local stack (preserves volumes)
+# Stop SpacetimeDB and telemetry, preserving data
 down:
-    docker compose -f infra/docker-compose.yml --profile ecs down
+    docker compose -f infra/docker-compose.yml down
 
-# Stop and wipe local dev volumes
+down-ecs:
+    docker compose -f infra/docker-compose.ecs.yml down
+
+# Wipe volumes for the selected comparison, including shared telemetry
 nuke-volumes:
-    docker compose -f infra/docker-compose.yml --profile ecs down -v
+    docker compose -f infra/docker-compose.yml down -v
+
+nuke-volumes-ecs:
+    docker compose -f infra/docker-compose.ecs.yml down -v
 
 # Run full local quality gate (format, clippy, schema-check, determinism tests)
 check: fmt-check lint schema test
