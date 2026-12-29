@@ -39,7 +39,7 @@ The [terminal trade](../README.md#sell-your-first-mining-deed) works from the pi
 | --- | --- |
 | First hour | Join without voice, find a first task, earn a useful item and understand its cost. Teach scarcity and cooperation gradually. |
 | Native 3D client | Compare [Godot](https://godotengine.org/) and [Bevy](https://bevy.org/) on the same journey. Join a zone, move, harvest and use the cross-hotbar. Test 100 animated characters and attack cues at 60 FPS on Linux, Windows and Steam Deck. |
-| Shared world | Save a character and an escrowed item, restart and recover both exactly once. Compare SpacetimeDB with Rust ECS, Lightyear and PostgreSQL on the same 500-entity workload. Measure tick latency, memory and recovery. |
+| Shared world | Save a character and an escrowed item, restart and recover both exactly once. Compare [SpacetimeDB and the Rust ECS stack](../infra/README.md) on the same 500-entity workload. Measure tick latency, memory and recovery. |
 | Classes and combat | Play each starter class. Combine target selection with active blocks, dodges and aimed attacks. The current three starter classes exercise only part of that design. |
 | Progression | Keep separate class and specialization budgets. Test four permanent milestones. Swapping one capstone changes only three or four adjacent talents while preserving existing builds. |
 | Player economy | Carry a shipment between local order books. Track quality from source through crafting, repairs and sale. Test fees, localized loss, specialization limits and player-run inns against inflation and monopolies. |
