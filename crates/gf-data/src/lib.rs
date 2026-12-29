@@ -20,7 +20,7 @@ pub enum DataError {
     Ron {
         path: String,
         #[source]
-        source: ron::error::SpannedError,
+        source: Box<ron::error::SpannedError>,
     },
     #[error("schema invariant violation: {0}")]
     Invariant(String),
@@ -242,7 +242,7 @@ fn read_ron<T: for<'de> Deserialize<'de>>(path: &Path) -> Result<T, DataError> {
     })?;
     ron::from_str(&raw).map_err(|source| DataError::Ron {
         path: path.display().to_string(),
-        source,
+        source: Box::new(source),
     })
 }
 
@@ -511,4 +511,18 @@ impl GameData {
             .iter()
             .find(|s| s.pos.within_range_2d(pos, s.radius_mm))
     }
+}
+
+#[test]
+fn invalid_ron_keeps_the_path_and_parser_error() -> Result<(), &'static str> {
+    use std::error::Error;
+
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("Cargo.toml");
+    let Err(error @ DataError::Ron { .. }) = read_ron::<u32>(&path) else {
+        return Err("a TOML manifest cannot be a RON integer");
+    };
+    assert!(error.to_string().contains(&path.display().to_string()));
+    let cause = error.source().ok_or("missing parser diagnostic")?;
+    assert!(cause.is::<Box<ron::error::SpannedError>>());
+    Ok(())
 }

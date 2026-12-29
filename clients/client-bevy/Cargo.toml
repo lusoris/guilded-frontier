@@ -1,0 +1,23 @@
+[workspace]
+
+[package]
+name = "client-bevy"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.97.1"
+license = "EUPL-1.2"
+publish = false
+
+[dependencies]
+gf-types = { path = "../../crates/gf-types", version = "=0.2.0" }
+gf-proto = { path = "../../crates/gf-proto", version = "=0.2.0" }
+bevy = { version = "=0.20.1", default-features = false, features = ["std", "default_app"] }
+
+[features]
+renderer = [
+  "bevy/3d_bevy_render", "bevy/ui_bevy_render", "bevy/default_font",
+  "bevy/bevy_winit", "bevy/bevy_gilrs", "bevy/x11", "bevy/multi_threaded", "bevy/png",
+]
+
+[profile.dev]
+debug = 0
