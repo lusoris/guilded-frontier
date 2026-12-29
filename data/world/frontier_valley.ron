@@ -42,6 +42,16 @@
                 instability_per_harvest: 2,
                 output_item_id: "raw_runic_ore",
             ),
+            // A small teaching outcrop within reach of the landing pier.
+            (
+                id: "pier",
+                kind: AetherCrystal,
+                pos: (x_mm: 3000, y_mm: 0, z_mm: 0),
+                initial_yield: 12,
+                harvest_yield_per_action: 1,
+                instability_per_harvest: 4,
+                output_item_id: "raw_aether_crystal",
+            ),
         ],
         caravan_routes: [
             (

@@ -12,5 +12,5 @@ The starting packs supplied this decision index. The [roadmap](../ROADMAP.md) se
 | ADR-06 | Setting, Demographic Fit & Combat Feel (High-Fantasy Goldrush) | Accepted |
 | ADR-07 | Class Identity, Evergreen Progression & Itemization | Accepted |
 | ADR-08 | Goldrush Economy, Local Markets, Housing, Live Auctioneers & 3-Faction RvR | Accepted |
-| ADR-09 | UI Security, Native Accessibility & Open-Source Governance | Accepted |
+| ADR-09 | UI security, native accessibility and open-source governance | [EUPL-1.2 for project code](../../LICENSE). [Presentation art has separate terms](../art/README.md). Console distribution remains open. |
 | ADR-10 | Onboarding, group finding and telemetry | Design targets |

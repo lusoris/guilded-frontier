@@ -35,6 +35,8 @@ fn parse_args() -> (String, String) {
 }
 
 fn print_help() {
+    println!("At spawn: prospect pier, harvest pier, craft recipe_ley_tonic_t1, rest");
+    println!("Use the deed UUID for auction and the announced lot number for bid and gavel.");
     println!("Commands:");
     println!("  move <dx_mm> <dz_mm>          - Move step (e.g. move 300 0)");
     println!("  harvest [vein_id]             - Harvest vein (default: sunspire_aether_01)");
@@ -43,7 +45,9 @@ fn print_help() {
     println!("  rest                          - Rest at Charter Landing Hearthstone Inn");
     println!("  auction <item_uuid> <reserve> - Open Live Auction Stage lot (5% commission)");
     println!("  bid <lot_id> <coins>          - Place atomic escrow bid on live lot");
-    println!("  gavel <lot_id>                - Strike Auctioneer gavel (GoingOnce/Twice/Sold)");
+    println!(
+        "  gavel <lot_id>                - Advance your own lot (GoingOnce/GoingTwice/Settled)"
+    );
     println!("  cast <ability_id> <target_id> - Cast ability (e.g. cast ley_bolt 2)");
     println!("  chat <message>                - Broadcast zone chat");
     println!("  quit                          - Disconnect");
