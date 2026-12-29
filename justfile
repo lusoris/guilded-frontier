@@ -6,10 +6,12 @@ default:
 
 # Start only the SpacetimeDB comparison and shared telemetry
 up:
+    python3 tools/check_stacks.py --before-start docker-compose.yml
     docker compose -f infra/docker-compose.yml up -d
 
 # Start only the ECS dependencies and shared telemetry
 up-ecs:
+    python3 tools/check_stacks.py --before-start docker-compose.ecs.yml
     docker compose -f infra/docker-compose.ecs.yml up -d
 
 # Stop SpacetimeDB and telemetry, preserving data

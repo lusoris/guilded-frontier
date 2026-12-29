@@ -11,6 +11,10 @@ Export distinct local values for `GF_CLICKHOUSE_PASSWORD` and `GF_GRAFANA_PASSWO
 
 Both runs include [the same telemetry services](docker-compose.telemetry.yml). Stop the first run before starting the second. Both use the same project and telemetry volumes. The stop commands preserve data. Run `python3 tools/check_stacks.py` to check the service lists without starting containers.
 
+## Switching from the combined stack
+
+Both start commands check for leftover containers, including stopped ones. If the old ECS run included SpacetimeDB, inspect the project with `docker compose -f infra/docker-compose.yml ps --all --orphans`. After confirming that all listed containers belong to the comparison, run `docker compose -f infra/docker-compose.yml down --remove-orphans` once. This removes the old containers and preserves named volumes. Use the matching stop command in the table for subsequent runs.
+
 ## Reuse before adding a service
 
 Keep simulation, item ownership and trade settlement in Rust. Redis is the ECS broker candidate. [Rueidis](https://github.com/redis/rueidis) is a Go client for that server. A cache entry cannot decide who owns an item.
@@ -20,6 +24,7 @@ For a Go service outside the simulation, start with [Golusoris’s service examp
 | Need | Existing provider |
 | --- | --- |
 | Redis client and lifecycle | [cache/redis](https://github.com/plurano/golusoris/tree/main/cache/redis) wraps Rueidis |
+| Cross-replica notifications | [realtime/pubsub/redis](https://github.com/plurano/golusoris/tree/main/realtime/pubsub/redis) |
 | PostgreSQL connections | [db/pgx](https://github.com/plurano/golusoris/tree/main/db/pgx) |
 | Tracing and metrics | [otel](https://github.com/plurano/golusoris/tree/main/otel) |
 | Retry-safe requests | [idempotency](https://github.com/plurano/golusoris/tree/main/idempotency) |

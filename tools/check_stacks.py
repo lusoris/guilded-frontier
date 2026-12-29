@@ -1,4 +1,6 @@
 """Render each server comparison without starting containers or reading local secrets."""
+import argparse
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -14,17 +16,56 @@ def check(filename, expected, postgres=False):
         env["GF_POSTGRES_PASSWORD"] = "fixture"
     result = subprocess.run(
         ["docker", "compose", "--env-file", os.devnull, "-f", f"infra/{filename}",
-         "config", "--services"],
+         "config", "--format", "json"],
         cwd=ROOT, env=env, text=True, capture_output=True, timeout=30,
     )
     if result.returncode:
         raise SystemExit(result.stderr)
-    actual = set(result.stdout.splitlines())
+    model = json.loads(result.stdout)
+    actual = set(model["services"])
     if actual != SHARED | expected:
         raise SystemExit(f"{filename}: unexpected service set {sorted(actual)}")
+    storage = {"clickhouse": "ch_data", "grafana": "grafana_data",
+               "postgres": "pg_data", "spacetimedb": "stdb_data"}
+    for name, service in model["services"].items():
+        volumes = [v["source"] for v in service.get("volumes", []) if v["type"] == "volume"]
+        if volumes != ([storage[name]] if name in storage else []):
+            raise SystemExit(f"{filename}: unexpected volume for {name}")
     print(filename, *sorted(actual))
+    return {name: model["services"][name] for name in SHARED}
+
+
+BACKENDS = {"docker-compose.yml": {"spacetimedb"},
+            "docker-compose.ecs.yml": {"postgres", "redis"}}
+
+
+def conflicts(filename, existing):
+    return set(existing) - SHARED - BACKENDS[filename]
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--before-start", choices=BACKENDS)
+    filename = parser.parse_args().before_start
+    if filename:
+        existing = subprocess.check_output(
+            ["docker", "compose", "-f", f"infra/{filename}", "ps", "--all",
+             "--orphans", "--services"], cwd=ROOT, text=True, timeout=30,
+        )
+        if extra := conflicts(filename, existing.splitlines()):
+            raise SystemExit(f"Other project services found: {sorted(extra)}. See infra/README.md.")
+        return
+    shared = []
+    for name, services in BACKENDS.items():
+        shared.append(check(name, services, postgres="postgres" in services))
+        if conflicts(name, SHARED | services):
+            raise SystemExit("a clean start must be allowed")
+        for other, leftover in BACKENDS.items():
+            if name != other and conflicts(name, leftover) != leftover:
+                raise SystemExit("a leftover backend must block startup")
+    if shared[0] != shared[1]:
+        raise SystemExit("the two runs must use the same telemetry")
 
 
 if __name__ == "__main__":
-    check("docker-compose.yml", {"spacetimedb"})
-    check("docker-compose.ecs.yml", {"postgres", "redis"}, postgres=True)
+    main()
