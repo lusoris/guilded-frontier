@@ -34,7 +34,7 @@ services:
     restart: unless-stopped
 
   clickhouse:
-    image: clickhouse/clickhouse-server:24.8-alpine
+    image: clickhouse/clickhouse-server:26.9-alpine
     container_name: gf-clickhouse
     environment:
       CLICKHOUSE_DB: gf_telemetry
