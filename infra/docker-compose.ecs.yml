@@ -14,7 +14,7 @@ services:
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
-      - pg_data:/var/lib/postgresql/data
+      - pg19_data:/var/lib/postgresql
     restart: unless-stopped
 
   redis:
@@ -25,4 +25,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  pg_data:
+  pg19_data:
