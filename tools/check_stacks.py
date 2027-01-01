@@ -10,10 +10,19 @@ ROOT = Path(__file__).resolve().parents[1]
 SHARED = {"grafana", "clickhouse", "otel-collector"}
 
 
-def check(filename, expected, postgres=False):
+def validate_postgres(service):
+    # The official image uses a versioned PGDATA below this directory since 18.
+    mounts = service.get("volumes", [])
+    if (len(mounts) != 1 or mounts[0].get("type") != "volume"
+            or mounts[0].get("target") != "/var/lib/postgresql"
+            or mounts[0].get("read_only", False)):
+        raise SystemExit("PostgreSQL needs one writable volume at /var/lib/postgresql")
+
+
+def check(filename, expected):
     env = {"PATH": os.environ["PATH"], "GF_CLICKHOUSE_PASSWORD": "fixture",
            "GF_GRAFANA_PASSWORD": "fixture"}
-    if postgres:
+    if "postgres" in expected:
         env["GF_POSTGRES_PASSWORD"] = "fixture"
     result = subprocess.run(
         ["docker", "compose", "--env-file", os.devnull, "-f", f"infra/{filename}",
@@ -27,11 +36,13 @@ def check(filename, expected, postgres=False):
     if actual != SHARED | expected:
         raise SystemExit(f"{filename}: unexpected service set {sorted(actual)}")
     storage = {"clickhouse": "ch_data", "grafana": "grafana_data",
-               "postgres": "pg_data", "spacetimedb": "stdb_data"}
+               "postgres": "pg19_data", "spacetimedb": "stdb_data"}
     for name, service in model["services"].items():
         volumes = [v["source"] for v in service.get("volumes", []) if v["type"] == "volume"]
         if volumes != ([storage[name]] if name in storage else []):
             raise SystemExit(f"{filename}: unexpected volume for {name}")
+    if "postgres" in expected:
+        validate_postgres(model["services"]["postgres"])
     print(filename, *sorted(actual))
     return {name: model["services"][name] for name in SHARED}
 
@@ -49,6 +60,7 @@ def main():
     parser.add_argument("--before-start", choices=BACKENDS)
     filename = parser.parse_args().before_start
     if filename:
+        check(filename, BACKENDS[filename])
         existing = subprocess.check_output(
             ["docker", "compose", "-f", f"infra/{filename}", "ps", "--all",
              "--orphans", "--services"], cwd=ROOT, text=True, timeout=30,
@@ -58,7 +70,7 @@ def main():
         return
     shared = []
     for name, services in BACKENDS.items():
-        shared.append(check(name, services, postgres="postgres" in services))
+        shared.append(check(name, services))
         if conflicts(name, SHARED | services):
             raise SystemExit("a clean start must be allowed")
         for other, leftover in BACKENDS.items():

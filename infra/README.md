@@ -11,6 +11,12 @@ Export distinct local values for `GF_CLICKHOUSE_PASSWORD` and `GF_GRAFANA_PASSWO
 
 Both runs include [the same telemetry services](docker-compose.telemetry.yml). Stop the first run before starting the second. Both use the same project and telemetry volumes. The stop commands preserve data. Run `python3 tools/check_stacks.py` to check the service lists without starting containers.
 
+## Moving an ECS comparison from PostgreSQL 17 to 19
+
+A fresh run starts with an empty `pg19_data` volume. The [official image](https://github.com/docker-library/docs/blob/master/postgres/README.md#pgdata) stores the database under `/var/lib/postgresql/19/docker`. Compose mounts the parent `/var/lib/postgresql` so the database survives container replacement.
+
+If you need your existing comparison data, use the old checkout to export `guilded_frontier` with `pg_dump` before stopping PostgreSQL 17. Start the new stack with `just up-ecs`, restore the dump into the new database and verify the restored records. Keep the original `pg_data` volume for rollback. To roll back, stop the new stack and start the old checkout against its original volume.
+
 ## Switching from the combined stack
 
 Both start commands check for leftover containers, including stopped ones. If the old ECS run included SpacetimeDB, inspect the project with `docker compose -f infra/docker-compose.yml ps --all --orphans`. After confirming that all listed containers belong to the comparison, run `docker compose -f infra/docker-compose.yml down --remove-orphans` once. This removes the old containers and preserves named volumes. Use the matching stop command in the table for subsequent runs.
