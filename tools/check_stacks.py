@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -65,6 +66,10 @@ def main():
                 raise SystemExit("a leftover backend must block startup")
     if shared[0] != shared[1]:
         raise SystemExit("the two runs must use the same telemetry")
+    env = shared[0]["grafana"]["environment"]
+    plugin = env.get("GF_PLUGINS_PREINSTALL_SYNC", "")
+    if not re.fullmatch(r"grafana-clickhouse-datasource@[0-9]+[.][0-9]+[.][0-9]+", plugin):
+        raise SystemExit("Grafana must install a pinned ClickHouse plugin before provisioning")
 
 
 if __name__ == "__main__":
